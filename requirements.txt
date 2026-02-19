@@ -1,1 +1,8 @@
 imbalanced-learn==0.11.0
+streamlit
+pandas
+numpy
+scikit-learn
+joblib
+matplotlib
+shap
