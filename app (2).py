@@ -29,7 +29,9 @@ if st.button("Predict"):
     st.subheader("Feature Importance (SHAP)")
 
     # If using Pipeline
-    explainer = shap.Explainer(model.named_steps["model"])
+    with open("./explainer.shap", "rb") as f:
+        explainer = shap.Explainer.load(f)
+    #explainer = shap.Explainer(model.named_steps["model"])
     shap_values = explainer(input_data)
 
     shap.summary_plot(shap_values, input_data, plot_type="bar", show=False)
